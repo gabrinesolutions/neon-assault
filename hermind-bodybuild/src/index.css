@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-charcoal bg-cream antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  /* Button variants */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           bg-plum-700 hover:bg-plum-800 active:bg-plum-900
+           text-white font-medium tracking-wide rounded-full
+           transition-all duration-300 shadow-luxury hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-plum-400 focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           bg-gold-400 hover:bg-gold-500 active:bg-gold-600
+           text-charcoal font-semibold tracking-wide rounded-full
+           transition-all duration-300 shadow-gold hover:shadow-lg
+           focus:outline-none focus:ring-2 focus:ring-gold-300 focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           border-2 border-plum-700 hover:bg-plum-700
+           text-plum-700 hover:text-white font-medium tracking-wide rounded-full
+           transition-all duration-300
+           focus:outline-none focus:ring-2 focus:ring-plum-400 focus:ring-offset-2;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5
+           border-2 border-gold-400 hover:bg-gold-400
+           text-gold-600 hover:text-charcoal font-medium tracking-wide rounded-full
+           transition-all duration-300
+           focus:outline-none focus:ring-2 focus:ring-gold-300 focus:ring-offset-2;
+  }
+
+  /* Card styles */
+  .card-luxury {
+    @apply bg-white rounded-2xl shadow-card hover:shadow-luxury
+           transition-all duration-500 overflow-hidden;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Divider */
+  .gold-divider {
+    @apply w-16 h-0.5 bg-gradient-to-r from-gold-400 to-gold-200 mx-auto my-4;
+  }
+
+  /* Tag/badge */
+  .tag-plum {
+    @apply inline-block px-3 py-1 text-xs font-semibold tracking-widest uppercase
+           bg-plum-100 text-plum-700 rounded-full;
+  }
+
+  .tag-gold {
+    @apply inline-block px-3 py-1 text-xs font-semibold tracking-widest uppercase
+           bg-gold-100 text-gold-700 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-gold bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .bg-luxury-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(92, 26, 58, 0.7) 0%,
+      rgba(26, 26, 46, 0.85) 100%
+    );
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smooth page transitions */
+.page-enter {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+/* Custom scrollbar for luxury feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F2EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A84C;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B08C2E;
+}
